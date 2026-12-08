@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Borang Permohonan Pelajar</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+<div class="container mt-5 mb-5" style="max-width: 650px;">
+    <div class="card shadow-sm">
+        <div class="card-body p-4">
+
+            <div class="text-end mb-3">
+                <a href="?mode=session" class="text-decoration-none <?= $activeSession ?>">[ Session ]</a>
+                <a href="?mode=cookies" class="text-decoration-none <?= $activeCookies ?>">[ Cookies ]</a>
+                <a href="?mode=mysql" class="text-decoration-none <?= $activeMysql ?>">[ MySQL ]</a>
+            </div>
+
+            <h3 class="text-center mb-4">Borang Permohonan Pelajar</h3>
+
+            <form action="proses.php" method="POST">
+                <input type="hidden" name="mode" value="<?= htmlspecialchars($mode) ?>">
+
+                <div class="mb-3">
+                    <label for="namaStudent" class="form-label">Nama Pelajar<span class="text-danger">*</span></label>
+                    <input type="text"
+                           id="namaStudent"
+                           name="nama_student"
+                           value="<?= htmlspecialchars($formData['nama_student'] ?? '') ?>"
+                           placeholder="Contoh: Aisyah Humaira"
+                           class="form-control <?= isset($errors['nama_student']) ? 'is-invalid' : '' ?>">
+                    <?php if (isset($errors['nama_student'])): ?>
+                        <div class="invalid-feedback"><?= htmlspecialchars($errors['nama_student']) ?></div>
+                    <?php endif; ?>
+                </div>
+
+                <div class="mb-3">
+                    <label for="kelasInput" class="form-label">Kelas<span class="text-danger">*</span></label>
+                    <input type="text"
+                           id="kelasInput"
+                           name="kelas"
+                           value="<?= htmlspecialchars($formData['kelas'] ?? '') ?>"
+                           placeholder="Contoh: DDT4A / MK02"
+                           class="form-control <?= isset($errors['kelas']) ? 'is-invalid' : '' ?>">
+                    <?php if (isset($errors['kelas'])): ?>
+                        <div class="invalid-feedback"><?= htmlspecialchars($errors['kelas']) ?></div>
+                    <?php endif; ?>
+                </div>
+
+                <div class="mb-4">
+                    <label for="jabatanSelect" class="form-label">Jabatan<span class="text-danger">*</span></label>
+                    <select id="jabatanSelect"
+                            name="jabatan"
+                            class="form-select <?= isset($errors['jabatan']) ? 'is-invalid' : '' ?>">
+                        <option value="">-- Pilih Jabatan --</option>
+                        <?php foreach ($senarai_jabatan as $jab): ?>
+                            <option value="<?= htmlspecialchars($jab) ?>" <?= $jabatan_dipilih === $jab ? 'selected' : '' ?>>
+                                <?= htmlspecialchars($jab) ?>
+                            </option>
+                        <?php endforeach; ?>
+                    </select>
+                    <?php if (isset($errors['jabatan'])): ?>
+                        <div class="invalid-feedback"><?= htmlspecialchars($errors['jabatan']) ?></div>
+                    <?php endif; ?>
+                </div>
+
+                <button type="submit" class="btn btn-primary w-100">Hantar</button>
+            </form>
+
+            <hr class="my-4">
+
+            <p class="small text-muted mb-0"><?= htmlspecialchars($infoText) ?></p>
+
+        </div>
+    </div>
+</div>
+</body>
+</html>
