@@ -42,10 +42,25 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     } elseif ($mode === 'cookies') {
         setcookie("data_cookie", json_encode($rekod), time() + 60, "/");
     } elseif ($mode === 'mysql' && $conn) {
-        $stmt = mysqli_prepare($conn, "INSERT INTO permohonan (nama_student, kelas, jabatan) VALUES (?, ?, ?)");
-        mysqli_stmt_bind_param($stmt, "sss", $nama_student, $kelas, $jabatan);
-        mysqli_stmt_execute($stmt);
-        mysqli_stmt_close($stmt);
+        $check = mysqli_query($conn, "SELECT id FROM permohonan ORDER BY id DESC LIMIT 1");
+        if ($check && mysqli_num_rows($check) > 0) {
+            $row = mysqli_fetch_assoc($check);
+            $id = (int) $row['id'];
+
+            $stmt = mysqli_prepare($conn, "UPDATE permohonan SET nama_student = ?, kelas = ?, jabatan = ? WHERE id = ?");
+            if ($stmt) {
+                mysqli_stmt_bind_param($stmt, "sssi", $nama_student, $kelas, $jabatan, $id);
+                mysqli_stmt_execute($stmt);
+                mysqli_stmt_close($stmt);
+            }
+        } else {
+            $stmt = mysqli_prepare($conn, "INSERT INTO permohonan (nama_student, kelas, jabatan) VALUES (?, ?, ?)");
+            if ($stmt) {
+                mysqli_stmt_bind_param($stmt, "sss", $nama_student, $kelas, $jabatan);
+                mysqli_stmt_execute($stmt);
+                mysqli_stmt_close($stmt);
+            }
+        }
     }
 
     header("Location: index.php?mode=" . urlencode($mode));
