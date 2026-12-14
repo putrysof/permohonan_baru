@@ -13,11 +13,26 @@
             <div class="card shadow-sm">
                 <div class="card-body p-4">
 
-                    <div class="text-end mb-3">
-                        <a href="?mode=session" class="text-decoration-none <?= $activeSession ?>">[ Session ]</a>
-                        <a href="?mode=cookies" class="text-decoration-none <?= $activeCookies ?>">[ Cookies ]</a>
-                        <a href="?mode=mysql" class="text-decoration-none <?= $activeMysql ?>">[ MySQL ]</a>
-                    </div>
+                    
+<div class="d-flex justify-content-end gap-2 mb-3">
+
+    <a href="?mode=session"
+       class="btn btn-sm <?= $mode === 'session' ? 'btn-primary' : 'btn-outline-primary' ?>">
+        Session
+    </a>
+
+    <a href="?mode=cookies"
+       class="btn btn-sm <?= $mode === 'cookies' ? 'btn-primary' : 'btn-outline-primary' ?>">
+        Cookies
+    </a>
+
+    <a href="?mode=mysql"
+       class="btn btn-sm <?= $mode === 'mysql' ? 'btn-primary' : 'btn-outline-primary' ?>">
+        MySQL
+    </a>
+
+</div>
+
 
                     <h3 class="text-center mb-4">Borang Permohonan Pelajar</h3>
 
@@ -70,9 +85,10 @@
                         <button type="submit" class="btn btn-primary w-100">Hantar</button>
                     </form>
 
-                    <hr class="my-4">
+                
 
-                    <p class="small text-muted mb-0"><?= htmlspecialchars($infoText) ?></p>
+</div>
+</div>
 
                 </div>
             </div>
