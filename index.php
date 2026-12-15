@@ -25,12 +25,20 @@ if (!empty($old)) {
     if (!empty($_SESSION['data_session'])) {
         $formData = $_SESSION['data_session'];
     }
+
 } elseif ($mode === 'cookies') {
-    $formData = [
-        'nama_student' => $_COOKIE['nama_student'] ?? '',
-        'kelas' => $_COOKIE['kelas'] ?? '',
-        'jabatan' => $_COOKIE['jabatan'] ?? ''
-    ];
+
+    $cookieData = json_decode(
+        $_COOKIE['data_cookie'] ?? '{}',
+        true
+    );
+
+    if (is_array($cookieData)) {
+        $formData = array_merge($formData, $cookieData);
+    }
+
+} elseif ($mode === 'mysql') {
+
 
 
 }elseif ($mode === 'mysql') {
