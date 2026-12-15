@@ -11,12 +11,14 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $jabatan = trim($_POST['jabatan'] ?? '');
     $mode = $_POST['mode'] ?? 'session';
 
+    // Semak pilihan mode
     $allowedModes = ['session', 'cookies', 'mysql'];
 
     if (!in_array($mode, $allowedModes, true)) {
         $mode = 'session';
     }
 
+    // Validasi borang
     $errors = [];
 
     if ($nama_student === '') {
@@ -31,7 +33,9 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         $errors['jabatan'] = "Sila pilih jabatan.";
     }
 
+    // Jika ada error
     if (!empty($errors)) {
+
         $_SESSION['errors'] = $errors;
 
         $_SESSION['old'] = [
@@ -65,30 +69,70 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     // 3. SIMPAN KE MYSQL
     if ($conn) {
 
-        $stmt = mysqli_prepare(
+        // Semak rekod terakhir
+        $check = mysqli_query(
             $conn,
-            "INSERT INTO permohonan
-            (nama_student, kelas, jabatan)
-            VALUES (?, ?, ?)"
+            "SELECT id FROM permohonan
+             ORDER BY id DESC LIMIT 1"
         );
 
-        if ($stmt) {
-            mysqli_stmt_bind_param(
-                $stmt,
-                "sss",
-                $nama_student,
-                $kelas,
-                $jabatan
+        if ($check && mysqli_num_rows($check) > 0) {
+
+            // UPDATE rekod sedia ada
+            $row = mysqli_fetch_assoc($check);
+            $id = (int) $row['id'];
+
+            $stmt = mysqli_prepare(
+                $conn,
+                "UPDATE permohonan
+                 SET nama_student = ?, kelas = ?, jabatan = ?
+                 WHERE id = ?"
             );
 
-            mysqli_stmt_execute($stmt);
-            mysqli_stmt_close($stmt);
+            if ($stmt) {
+
+                mysqli_stmt_bind_param(
+                    $stmt,
+                    "sssi",
+                    $nama_student,
+                    $kelas,
+                    $jabatan,
+                    $id
+                );
+
+                mysqli_stmt_execute($stmt);
+                mysqli_stmt_close($stmt);
+            }
+
+        } else {
+
+            // INSERT jika belum ada rekod
+            $stmt = mysqli_prepare(
+                $conn,
+                "INSERT INTO permohonan
+                 (nama_student, kelas, jabatan)
+                 VALUES (?, ?, ?)"
+            );
+
+            if ($stmt) {
+
+                mysqli_stmt_bind_param(
+                    $stmt,
+                    "sss",
+                    $nama_student,
+                    $kelas,
+                    $jabatan
+                );
+
+                mysqli_stmt_execute($stmt);
+                mysqli_stmt_close($stmt);
+            }
         }
+
+        mysqli_close($conn);
     }
 
-    mysqli_close($conn);
-
-    // Kembali ke index mengikut butang yang dipilih
+    // Kembali ke index mengikut pilihan
     header("Location: index.php?mode=" . urlencode($mode));
     exit();
 }

@@ -37,9 +37,6 @@ if (!empty($old)) {
         $formData = array_merge($formData, $cookieData);
     }
 
-} elseif ($mode === 'mysql') {
-
-
 
 }elseif ($mode === 'mysql') {
     if ($conn) {
