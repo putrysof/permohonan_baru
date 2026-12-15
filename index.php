@@ -27,11 +27,13 @@ if (!empty($old)) {
     }
 } elseif ($mode === 'cookies') {
     $formData = [
-        'nama_student' => '',
-        'kelas' => '',
-        'jabatan' => ''
+        'nama_student' => $_COOKIE['nama_student'] ?? '',
+        'kelas' => $_COOKIE['kelas'] ?? '',
+        'jabatan' => $_COOKIE['jabatan'] ?? ''
     ];
-} elseif ($mode === 'mysql') {
+
+
+}elseif ($mode === 'mysql') {
     if ($conn) {
         $result = mysqli_query($conn, "SELECT nama_student, kelas, jabatan FROM permohonan ORDER BY id DESC LIMIT 1");
         if ($result && mysqli_num_rows($result) > 0) {
